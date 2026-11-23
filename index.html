@@ -117,6 +117,7 @@
     .final p { opacity: .9; }
     .prices { display: grid; grid-template-columns: minmax(0, 560px); gap: 24px; margin-top: 36px; align-items: start; }
     @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
+    [hidden] { display: none !important; }
     .deal { margin-top: 6px; padding: 18px; border-radius: 18px; background: linear-gradient(135deg, #e53935, #ff7043); color: #fff; display: grid; gap: 4px; }
     .deal .off { font: 900 2.6rem/1 var(--display); letter-spacing: -1px; }
     .deal .now { font: 900 2.2rem/1.1 var(--display); }
@@ -215,9 +216,9 @@
           </svg>
         </div>
         <div class="card waitlist" id="oferta">
-          <h3>Ofertă Rezidențiat 2027: −150 lei!</h3>
-          <span class="hot">450 lei în loc de 600 · doar până duminică, 22 noiembrie, ora 23:59</span>
-          <p>🎓 Săptămâna asta, accesul până la examenul din 2027 costă 450 lei, iar 30 de zile 84 lei în loc de 99. Fă-ți cont gratuit și alege pachetul din Premium.</p>
+          <h3 data-offer-title>Începe gratuit</h3>
+          <span class="hot" data-offer-hot hidden></span>
+          <p data-offer-text>🎓 Contul gratuit îți dă în fiecare zi 100 de grile, flashcarduri și o simulare. Când vrei tot, alegi Premium din aplicație.</p>
           <a class="btn btn-primary" href="https://app.brainmed.ro/login" style="display:block;text-align:center;margin-top:14px">Creează cont gratuit</a>
         </div>
       </div>
@@ -285,9 +286,9 @@
               <li>Recapitulare audio pentru fiecare capitol</li>
               <li>Asistentul Brainy, cu răspunsuri din cărți: 10 întrebări pe zi</li>
             </ul>
-            <div class="price"><span>30 de zile</span><b><s style="opacity:.55;font-size:.8em">99</s> 84 lei</b></div>
-            <div class="price"><span>Până la examenul din 2027 · cea mai populară alegere<small>acces până la 30.11.2027</small></span><b><s style="opacity:.55;font-size:.8em">600</s> 450 lei</b></div>
-            <div class="deal"><span class="off">−150 lei</span><span class="now">450 lei <s>600 lei</s></span><small>Ofertă Rezidențiat 2027, până duminică, 22 noiembrie, ora 23:59 · 30 de zile: 84 lei în loc de 99</small></div>
+            <div class="price"><span>30 de zile</span><b data-price="days">99 lei</b></div>
+            <div class="price"><span>Până la examenul din 2027 · cea mai populară alegere<small>acces până la 30.11.2027</small></span><b data-price="until">600 lei</b></div>
+            <div class="deal" data-deal hidden></div>
           </div>
         </div>
         <p class="note">Ce cumperi este acces la conținut digital, activat pe contul tău imediat după confirmarea plății (vezi <a href="https://app.brainmed.ro/legal#livrare">Livrare</a> și <a href="https://app.brainmed.ro/legal#retur">Retur și anulare</a>). Plata se face prin NETOPIA Payments.</p>
@@ -352,6 +353,30 @@ const visitSource = (() => {
 const count = event => fetch('https://app.brainmed.ro/api/site/visit', { method: 'POST', keepalive: true,
   headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, source: visitSource }) }).catch(() => {});
 count('view');
+// Prices come from the app: an offer shows only while it runs, and disappears by itself when it ends (#369).
+const lei = n => `${Number(n).toLocaleString('ro-RO')} lei`;
+const when = seconds => new Intl.DateTimeFormat('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bucharest' })
+  .format(new Date(seconds * 1000)).replace(/ (la )?(\d\d:\d\d)$/, ', ora $2');
+fetch('https://app.brainmed.ro/api/billing/prices').then(r => r.json()).then(plans => {
+  const running = p => p.was && (!p.ends_at || p.ends_at * 1000 > Date.now());
+  for (const kind of ['days', 'until']) {
+    const p = plans.find(x => x[kind]);
+    const box = document.querySelector(`[data-price="${kind}"]`);
+    if (p && box) box.innerHTML = running(p) ? `<s style="opacity:.55;font-size:.8em">${p.was}</s> ${lei(p.price)}` : lei(p.was ?? p.price);
+  }
+  const main = plans.find(p => p.until && running(p)) ?? plans.find(running);
+  if (!main) return;
+  const ends = main.ends_at ? ` · până ${when(main.ends_at)}` : '';
+  const label = main.intro_label || 'Ofertă';
+  const deal = document.querySelector('[data-deal]');
+  deal.innerHTML = `<span class="off">−${main.was - main.price} lei</span><span class="now">${lei(main.price)} <s>${lei(main.was)}</s></span><small>${label}${ends}</small>`;
+  deal.hidden = false;
+  document.querySelector('[data-offer-title]').textContent = `${label}: −${main.was - main.price} lei!`;
+  const hot = document.querySelector('[data-offer-hot]');
+  hot.textContent = `${lei(main.price)} în loc de ${main.was}${ends}`;
+  hot.hidden = false;
+  document.querySelector('[data-offer-text]').textContent = `🎓 Acum, accesul ${main.until ? 'până la examen' : `pe ${main.days} de zile`} costă ${lei(main.price)}. Fă-ți cont gratuit și alege pachetul din Premium.`;
+}).catch(() => {});
 document.querySelectorAll('a[href^="https://app.brainmed.ro/login"]').forEach(a => {
   if (visitSource) a.href += (a.href.includes('?') ? '&' : '?') + 'src=' + encodeURIComponent(visitSource.slice(0, 200));  // the app keeps it for the new account
   a.addEventListener('click', () => count('app'));
