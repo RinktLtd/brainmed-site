@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>BrainMed – rezidențiat de medicină dentară</title>
+  <meta name="description" content="Peste 4.700 de grile cu explicații și trucuri de memorat, manualul de stomatologie schițat, examenele 2021–2026 explicate, flashcarduri și plan zilnic pentru rezidențiatul de medicină dentară." />
+  <meta property="og:title" content="BrainMed – pregătire pentru rezidențiat" />
+  <meta property="og:description" content="Grile cu explicații, flashcarduri și un plan zilnic pe măsura energiei tale." />
+  <meta property="og:image" content="https://brainmed.ro/assets/brainy.webp" />
+  <meta name="theme-color" content="#2f6db5" />
+  <link rel="icon" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf5; --surface: #fff; --surface-2: #eef4f9; --ink: #243b53; --muted: #5e7186; --line: #e2e8ee;
+      --primary: #2f6db5; --primary-ink: #fff; --primary-soft: #d6eaf8; --accent: #2e9c7a; --accent-soft: #ddf3ea;
+      --sun: #ffe69a; --sun-soft: #fff6d6;
+      --hero: linear-gradient(120deg, #7d6bb8, #b8648e);
+      --radius: 18px; --shadow: 0 1px 2px rgb(36 59 83 / .06), 0 4px 16px rgb(36 59 83 / .05);
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif; --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #29273a; --surface: #333148; --surface-2: #3d3a55; --ink: #f6f2fb; --muted: #c6bfd8; --line: #48445f;
+        --primary: #a7d8f0; --primary-ink: #29273a; --primary-soft: #36465c; --accent: #8fdcc8; --accent-soft: #2a4542;
+        --sun-soft: #443d2c; --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0 0 .5em; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+    p { margin: 0 0 1em; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .btn { display: inline-block; padding: .85em 1.5em; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--sun); color: #243b53; }
+    .btn-ghost { border: 2px solid rgb(255 255 255 / .6); color: #fff; }
+    .btn-blue { background: var(--primary); color: var(--primary-ink); }
+
+    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 800 1.3rem var(--display); text-decoration: none; }
+    .brand svg { width: 38px; height: 38px; }
+    nav { display: flex; gap: 20px; margin-left: auto; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    header .btn { padding: .55em 1.1em; }
+    @media (max-width: 720px) { nav { display: none; } header .btn { margin-left: auto; } }
+
+    .hero { background: var(--hero); color: #fff; }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+    .hero .wrap > *, .stats > *, .grid > * { min-width: 0; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    .hero p { font-size: 1.15rem; opacity: .92; max-width: 34em; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero h1 em { display: block; font-style: normal; color: var(--sun); }
+    .pill { display: inline-block; background: rgb(255 255 255 / .18); padding: .3em .9em; border-radius: 999px; font-weight: 600; font-size: .9rem; margin-bottom: 18px; }
+    @media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; } .mascot { max-width: 280px; margin: 0 auto; } }
+
+    /* Brainy points his stick at the slogan */
+    .mascot { width: 100%; max-width: 480px; justify-self: center; }
+    .mascot svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .2)); }
+    .slogan { fill: #ffe69a; }
+    .slogan text { fill: #243b53; font: 800 17px var(--display); text-anchor: middle; }
+    .brainy g { transform-box: view-box; }
+    .bp-arm { transform-origin: 40px 135px; animation: bp-wave 1.6s ease-in-out infinite; }
+    .bp-jump { transform-origin: 100px 220px; animation: bp-breathe 3.2s ease-in-out infinite; }
+    .bp-lids rect { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: bp-blink 5s infinite; }
+    @keyframes bp-breathe { 50% { transform: translateY(-2px) scaleY(1.01); } }
+    @keyframes bp-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } }
+    @keyframes bp-blink { 0%, 94%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .brainy * { animation: none !important; } }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -36px; position: relative; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; text-align: center; }
+    .stat b { display: block; font: 800 2rem var(--display); color: var(--primary); }
+    .stat span { color: var(--muted); font-size: .95rem; }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    section { padding: 80px 0; }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 40em; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; }
+    .card .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; background: var(--primary-soft); margin-bottom: 14px; }
+    .card:nth-child(3n+2) .ico { background: var(--accent-soft); }
+    .card:nth-child(3n) .ico { background: var(--sun-soft); }
+    .card.feature { grid-column: 1 / -1; background: var(--sun-soft); }
+    .card h3 { font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0; }
+
+    .alt { background: var(--surface-2); }
+    .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .step { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-weight: 800; margin-bottom: 12px; }
+    .step p { color: var(--muted); margin: 0; }
+
+
+    .devices { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .device { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .6em 1.2em; font-weight: 600; }
+    a.device { color: inherit; text-decoration: none; }
+    a.device:hover { border-color: var(--muted); }
+
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 12px; }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { color: var(--muted); margin: 12px 0 0; }
+    .faq { max-width: 760px; }
+
+    .final { text-align: center; background: var(--hero); color: #fff; border-radius: 28px; padding: 56px 24px; }
+    .final p { opacity: .9; }
+    .prices { display: grid; grid-template-columns: minmax(0, 560px); gap: 24px; margin-top: 36px; align-items: start; }
+    @media (max-width: 900px) { .prices { grid-template-columns: 1fr; } }
+    [hidden] { display: none !important; }
+    .deal { margin-top: 6px; padding: 18px; border-radius: 18px; background: linear-gradient(135deg, #e53935, #ff7043); color: #fff; display: grid; gap: 4px; }
+    .deal .off { font: 900 2.6rem/1 var(--display); letter-spacing: -1px; }
+    .deal .now { font: 900 2.2rem/1.1 var(--display); }
+    .deal s { opacity: .85; font-size: 1.15rem; font-weight: 700; }
+    .deal small { opacity: .95; }
+    .waitlist { border: 2px solid #ff7043; }
+    .waitlist h3 { font: 900 1.6rem var(--display); }
+    .waitlist .hot { display: inline-block; padding: 6px 14px; border-radius: 12px; background: #e53935; color: #fff; font-weight: 800; margin: 6px 0 10px; }
+    .waitlist form { display: grid; gap: 10px; margin-top: 14px; }
+    .waitlist input { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font: inherit; background: var(--bg, #fff); color: inherit; }
+    .waitlist button { padding: 14px 16px; border: 0; border-radius: 12px; background: #e53935; color: #fff; font: 800 1.05rem var(--display); cursor: pointer; }
+    .waitlist .msg { margin-top: 10px; font-weight: 700; }
+    .hero .waitlist { grid-column: 1 / -1; width: 100%; max-width: 620px; justify-self: center; color: var(--ink); box-shadow: var(--shadow); }
+    .hero .waitlist p { font-size: 1rem; opacity: 1; }
+    @media (max-width: 820px) { .hero .waitlist { order: 1; } .hero .mascot { order: 2; } }
+    .prices ul { margin: 0 0 18px; padding-left: 1.2em; color: var(--muted); }
+    .price { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .price b { font: 800 1.35rem var(--display); white-space: nowrap; }
+    .price small { display: block; color: var(--muted); }
+    .note { color: var(--muted); font-size: .92rem; margin-top: 20px; }
+    footer { padding: 40px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+    footer .wrap { display: grid; gap: 20px; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    footer .company { margin: 0; line-height: 1.7; }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .badges img { display: block; height: 50px; width: auto; }
+    .badges .netopia { background: #fff; border-radius: 8px; padding: 6px 10px; }
+    .badges .netopia img { height: 38px; }
+
+    .curtain { position: fixed; top: 0; bottom: 0; width: 50.5%; z-index: 50; background: var(--hero); transition: transform .6s cubic-bezier(.7, 0, .3, 1); pointer-events: none; }
+    .curtain.l { left: 0; transform: translateX(-101%); } .curtain.r { right: 0; transform: translateX(101%); }
+    .closed .curtain { transform: none; }
+    .fieldswitch { font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; margin-left: auto; }
+    nav + .fieldswitch { margin-left: 0; }
+    @media (max-width: 720px) { .fieldswitch .fs-t { display: none; } header .btn { margin-left: 0; } }
+  </style>
+<script>
+// The site splits in two: the curtains closed on the choice open here.
+try { if (sessionStorage.getItem('bm-split')) { sessionStorage.removeItem('bm-split'); document.documentElement.classList.add('closed');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('closed'))); } } catch {}
+</script>
+</head>
+<body>
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/proba/"><svg viewBox="18 12 176 176" aria-hidden="true"><use href="#brainy-art" /></svg>BrainMed</a>
+      <nav>
+        <a href="#functii">Funcții</a>
+        <a href="#cum">Cum funcționează</a>
+        <a href="#preturi">Prețuri</a>
+        <a href="#intrebari">Întrebări</a>
+      </nav>
+      <a class="fieldswitch" href="/proba/medicina/">🩺<span class="fs-t"> Medicină generală →</span></a>
+      <a class="btn btn-blue" href="https://app.brainmed.ro/login">Intră în cont</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <span class="pill">🦷 Rezidențiat · Medicină dentară</span>
+          <h1>Învață mai inteligent pentru rezidențiatul de stomatologie. <em>Schițat. Explicat.</em></h1>
+          <p>Manualul de rezidențiat – Stomatologie, volumele I și II, schițat fără să lipsească nicio informație, și grile cu trucuri de memorat care îți salvează din timpul de învățat. BrainMed pune accent pe cum te simți astăzi și pe cât poți face într-o zi, chiar și într-una în care ești epuizat.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="https://app.brainmed.ro/login">Începe gratuit</a>
+            <a class="btn btn-ghost" href="#cum">Cum funcționează</a>
+          </div>
+        </div>
+        <div class="mascot">
+          <svg class="brainy" viewBox="-150 -64 360 296" role="img" aria-label="Brainy, mascota BrainMed, arată cu bățul spre sloganul „Trucuri de memorat pentru rezidențiat”">
+            <g class="slogan">
+              <path d="M-14 6L4 40L-34 6z" />
+              <rect x="-146" y="-60" width="176" height="68" rx="16" />
+              <text x="-58" y="-31">Trucuri de memorat</text>
+              <text x="-58" y="-9">pentru rezidențiat</text>
+            </g>
+            <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".12" />
+            <g id="brainy-art" class="bp-jump">
+              <g fill="#e9938f"><rect x="80" y="168" width="11" height="38" rx="5" /><rect x="109" y="168" width="11" height="38" rx="5" /></g>
+              <g fill="#1d1d24"><ellipse cx="80" cy="211" rx="17" ry="9" /><ellipse cx="122" cy="211" rx="17" ry="9" /></g>
+              <path d="M100 52c22-6 46 2 58 18 14 4 22 18 20 34 8 12 6 30-6 40-2 16-16 28-34 28-10 10-30 12-44 4-18 4-36-4-44-18-14-6-22-22-18-38-8-14-2-32 12-40 4-16 20-26 38-26 6-2 12-2 18-2z"
+                fill="#f6a5a1" stroke="#cf6f72" stroke-width="3" />
+              <g fill="none" stroke="#d97e80" stroke-width="3" stroke-linecap="round">
+                <path d="M48 96c8-6 18-4 22 4" /><path d="M150 92c-8-6-18-2-20 6" /><path d="M60 140c6 8 18 10 26 4" />
+                <path d="M120 150c8 4 20 0 24-8" /><path d="M96 66c6 6 4 14-2 18" /><path d="M140 120c6-2 12 2 14 8" /><path d="M42 120c4-4 10-4 14 0" />
+              </g>
+              <circle cx="78" cy="106" r="16" fill="#fff" /><circle cx="124" cy="106" r="16" fill="#fff" />
+              <g fill="#2b1d1a"><circle cx="80" cy="108" r="7" /><circle cx="122" cy="108" r="7" /></g>
+              <g fill="#fff"><circle cx="82" cy="105" r="2" /><circle cx="124" cy="105" r="2" /></g>
+              <g class="bp-lids" fill="#f6a5a1"><rect x="60" y="88" width="36" height="34" /><rect x="106" y="88" width="36" height="34" /></g>
+              <g fill="none" stroke="#1d1d24" stroke-width="5">
+                <rect x="56" y="88" width="42" height="36" rx="12" /><rect x="104" y="88" width="42" height="36" rx="12" /><path d="M98 102h6M56 100l-10-4M146 100l12-6" />
+              </g>
+              <g stroke="#5a3a30" stroke-width="4" stroke-linecap="round"><path d="M66 80c6-4 14-4 20 0" /><path d="M116 80c6-4 14-4 20 0" /></g>
+              <path d="M82 134c10 14 30 14 40 0z" fill="#8c2f39" /><path d="M88 136h28l-2 4H90z" fill="#fff" /><path d="M92 144c6 4 14 4 20 0-4-4-16-4-20 0z" fill="#e5737b" />
+              <path d="M100 18l64 22-64 22-64-22z" fill="#1d1d24" /><path d="M68 46v16c18 10 46 10 64 0V46l-32 11z" fill="#2b2b33" />
+              <path d="M160 40v30" stroke="#f2b632" stroke-width="3" /><path d="M155 70h10l3 22h-16z" fill="#f2b632" />
+              <path d="M160 140c8 4 12 12 8 20" fill="none" stroke="#e9938f" stroke-width="10" stroke-linecap="round" />
+              <rect x="140" y="132" width="34" height="44" rx="3" fill="#2b2f45" transform="rotate(-8 157 154)" />
+              <rect x="143" y="135" width="5" height="38" fill="#f4ead4" transform="rotate(-8 157 154)" />
+              <circle cx="160" cy="160" r="8" fill="#f6a5a1" />
+              <g class="bp-arm">
+                <path d="M44 140c-10-4-16-12-14-22" fill="none" stroke="#e9938f" stroke-width="10" stroke-linecap="round" />
+                <path d="M30 120L10 50" stroke="#8a5a32" stroke-width="6" stroke-linecap="round" />
+                <circle cx="30" cy="118" r="9" fill="#f6a5a1" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="card waitlist" id="oferta">
+          <h3 data-offer-title>Începe gratuit</h3>
+          <span class="hot" data-offer-hot hidden></span>
+          <p data-offer-text>🎓 Contul gratuit îți dă în fiecare zi 40 de grile, flashcarduri și o simulare. Când vrei tot, alegi Premium din aplicație.</p>
+          <a class="btn btn-primary" href="https://app.brainmed.ro/login" style="display:block;text-align:center;margin-top:14px">Creează cont gratuit</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap stats">
+      <div class="stat"><b>4.700+</b><span>grile cu explicații și trucuri de memorat</span></div>
+      <div class="stat"><b>565</b><span>fișe din manual</span></div>
+      <div class="stat"><b>2021–2026</b><span>examenele de stomatologie, explicate</span></div>
+      <div class="stat"><b>Offline</b><span>și fără internet</span></div>
+    </div>
+
+    <section id="functii">
+      <div class="wrap">
+        <h2>Tot ce îți trebuie, într-un singur loc</h2>
+        <p class="lead">Examenele de stomatologie din 2021–2026, explicate pe paginile din manual. Grilele urmăresc tematica oficială: Manual de rezidențiat – Stomatologie, vol. I și II (Prof. Dr. Ecaterina Ionescu): odontoterapie, endodonție, protetică, parodontologie, pedodonție, ortodonție și chirurgie oro-maxilo-facială.</p>
+        <div class="grid">
+          <div class="card feature"><div class="ico">✏️</div><h3>Schițe din carte și trucuri de memorat</h3><p>Toate grilele au schița din manualul din care au fost făcute, plus un TRUC RAPID DE MEMORAT. Vezi pe loc paragraful de unde vine răspunsul, nu doar răspunsul.</p></div>
+          <div class="card"><div class="ico">📝</div><h3>Grile explicate</h3><p>Complement simplu și multiplu, cu pagina de referință și o explicație pentru fiecare variantă, nu doar pentru cea corectă.</p></div>
+          <div class="card"><div class="ico">🃏</div><h3>Flashcarduri inteligente</h3><p>Cardurile pe care le știi revin rar, cele grele revin des. Repetiția spațiată face restul.</p></div>
+          <div class="card"><div class="ico">📅</div><h3>Agenda studentului</h3><p>Programul tău pe zile, bifat pe rând, și trecerile prin materie numărate pentru fiecare capitol, până la examen.</p></div>
+          <div class="card"><div class="ico">☀️</div><h3>Planul zilei</h3><p>Răspunzi la câteva întrebări despre cum te simți și cât timp ai, iar BrainMed îți propune capitolele potrivite.</p></div>
+          <div class="card"><div class="ico">⏱️</div><h3>Simulări de examen</h3><p>Examenele de stomatologie din 2021–2026, explicate, și teste cronometrate ca în ziua examenului, cu rezultate pe capitole.</p></div>
+          <div class="card"><div class="ico">🤖</div><h3>Brainy, asistentul tău</h3><p>Întreabă orice despre o grilă sau un capitol și primești un răspuns cu trimitere la sursă.</p></div>
+          <div class="card"><div class="ico">👥</div><h3>Învață cu prietenii</h3><p>Grupuri de studiu și provocări: aceleași grile, același timp, cine iese mai bine?</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cum" class="alt">
+      <div class="wrap">
+        <h2>Cum funcționează</h2>
+        <p class="lead">Câteva minute pe zi, constant, te scutesc de stresul din ultima lună înainte de rezi.</p>
+        <div class="steps">
+          <div class="step"><h3>Spune-ne cum ești azi</h3><p>Obosit sau odihnit, o oră sau cinci: planul se adaptează ție, nu invers.</p></div>
+          <div class="step"><h3>Rezolvă și înțelege</h3><p>Fiecare greșeală vine cu explicația ei și cu pagina din carte unde găsești răspunsul.</p></div>
+          <div class="step"><h3>Urmărește progresul</h3><p>Statistici pe capitole îți arată ce stăpânești și unde mai ai de lucru până la examen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Pe orice dispozitiv</h2>
+        <p class="lead">Contul și progresul tău sunt aceleași peste tot. Descarcă capitolele și învață și în tren, fără internet.</p>
+        <div class="devices">
+          <a class="device" href="https://app.brainmed.ro/login">🌐 Web</a>
+          <a class="device" href="https://apps.apple.com/ro/app/brainmed-reziden%C8%9Biat/id6827254605" target="_blank" rel="noreferrer">📱 iPhone și iPad</a>
+          <a class="device" href="https://play.google.com/store/apps/details?id=ro.brainmed.app" target="_blank" rel="noreferrer">🤖 Android</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="preturi" class="alt">
+      <div class="wrap">
+        <h2>Prețuri</h2>
+        <p class="lead">Contul gratuit rămâne gratuit: 40 de grile pe zi, 20 de flashcarduri, o simulare și primele pagini din fiecare capitol. BrainMed Premium deschide tot, plătit o singură dată cu cardul, fără reînnoire automată.</p>
+        <div class="prices">
+          <div class="card">
+            <h3>Premium Standard</h3>
+            <ul>
+              <li>Grile, teste și simulări nelimitate, cu explicații și trucuri de memorat</li>
+              <li>Manualul de rezidențiat – Stomatologie (vol. I și II), schițat și explicat</li>
+              <li>Flashcarduri, plan zilnic, statistici și învățare offline</li>
+              <li>Recapitulare audio pentru fiecare capitol</li>
+              <li>Asistentul Brainy, cu răspunsuri din cărți: 10 întrebări pe zi</li>
+            </ul>
+            <div class="price"><span>30 de zile</span><b data-price="days">99 lei</b></div>
+            <div class="price"><span>Până la examenul din 2027 · cea mai populară alegere<small>acces până la 30.11.2027</small></span><b data-price="until">600 lei</b></div>
+            <div class="deal" data-deal hidden></div>
+          </div>
+        </div>
+        <p class="note">Ce cumperi este acces la conținut digital, activat pe contul tău imediat după confirmarea plății (vezi <a href="https://app.brainmed.ro/legal#livrare">Livrare</a> și <a href="https://app.brainmed.ro/legal#retur">Retur și anulare</a>). Plata se face prin NETOPIA Payments.</p>
+      </div>
+    </section>
+
+    <section id="intrebari">
+      <div class="wrap faq">
+        <h2>Întrebări frecvente</h2>
+        <details><summary>Pentru cine este BrainMed?</summary><p>Pentru studenții și absolvenții de medicină dentară care se pregătesc pentru examenul de rezidențiat.</p></details>
+        <details><summary>Costă ceva?</summary><p>Contul gratuit e gratuit pentru totdeauna: 40 de grile pe zi, 20 de flashcarduri pe zi, o simulare, un examen de rezidențiat și primele pagini din fiecare capitol, cu trucurile de memorat. Pentru acces complet alegi un pachet Premium; vezi <a href="#preturi">prețurile</a>.</p></details>
+        <details><summary>Din ce carte sunt grilele?</summary><p>Din bibliografia de rezidențiat pentru medicină dentară: Manual de rezidențiat – Stomatologie, vol. I și II. Fiecare grilă indică pagina de referință.</p></details>
+        <details><summary>Pot învăța fără internet?</summary><p>Da. Descarci capitolele pe dispozitiv, iar răspunsurile date offline se sincronizează când revii online.</p></details>
+        <details><summary>Ce se întâmplă cu datele mele?</summary><p>Le folosim doar ca să-ți arătăm progresul și să-ți potrivim planul. Detalii în <a href="https://app.brainmed.ro/confidentialitate">politica de confidențialitate</a>.</p></details>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="final">
+          <h2>Începe azi. Examenul nu așteaptă.</h2>
+          <p>Fă-ți cont gratuit și rezolvă primele grile în mai puțin de un minut.</p>
+          <a class="btn btn-primary" href="https://app.brainmed.ro/login">Creează cont gratuit</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="links">
+        <a href="https://app.brainmed.ro/legal#termeni">Termeni și condiții</a>
+        <a href="https://app.brainmed.ro/legal#livrare">Livrare</a>
+        <a href="https://app.brainmed.ro/legal#retur">Retur și anulare</a>
+        <a href="https://app.brainmed.ro/confidentialitate">Politica de confidențialitate (GDPR)</a>
+        <a href="https://app.brainmed.ro/sterge-cont">Ștergerea contului</a>
+        <a href="/suport/">Suport</a>
+        <a href="https://anpc.ro/" target="_blank" rel="noreferrer">ANPC</a>
+        <a href="https://app.brainmed.ro/login">Aplicația</a>
+      </div>
+      <p class="company">BrainMed este operat de <b>MB PRIVATE DATA S.R.L.</b>, care vinde pachetele Premium și emite factura ·
+        CUI 39277318 · Nr. Reg. Com. J2018000974162 · Sediu social: Jud. Dolj, Municipiul Craiova, Str. Bucovina nr. 17, bl. I33, sc. 1, ap. 9 ·
+        Punct de lucru: același cu sediul social ·
+        Contact: <a href="mailto:suport@brainmed.ro">suport@brainmed.ro</a></p>
+      <div class="badges">
+        <a href="https://netopia-payments.com/" target="_blank" rel="noreferrer" class="netopia"><img src="https://mny.ro/np-black-0.svg?id=170547" alt="NETOPIA Payments" title="NETOPIA Payments" /></a>
+        <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noreferrer"><img src="/assets/anpc-sal.svg" alt="ANPC – Soluționarea alternativă a litigiilor" /></a>
+        <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noreferrer"><img src="/assets/anpc-sol.svg" alt="Soluționarea online a litigiilor" /></a>
+      </div>
+      <span>© 2026 BrainMed</span>
+    </div>
+  </footer>
+<script>
+// Visits counted without cookies (BrainMed's own server, no third parties): where the visitor came from, and taps toward the app.
+const visitSource = (() => {
+  try {
+    const utm = new URLSearchParams(location.search).get('utm_source');
+    if (utm) sessionStorage.setItem('bm-source', utm);
+    return utm || sessionStorage.getItem('bm-source') || document.referrer || '';
+  } catch { return document.referrer || ''; }
+})();
+const count = event => fetch('https://app.brainmed.ro/api/site/visit', { method: 'POST', keepalive: true,
+  headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, source: visitSource }) }).catch(() => {});
+count('view');
+// Prices come from the app: an offer shows only while it runs, and disappears by itself when it ends (#369).
+const lei = n => `${Number(n).toLocaleString('ro-RO')} lei`;
+const when = seconds => new Intl.DateTimeFormat('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Bucharest' })
+  .format(new Date(seconds * 1000)).replace(/ (la )?(\d\d:\d\d)$/, ', ora $2');
+fetch('https://app.brainmed.ro/api/billing/prices').then(r => r.json()).then(plans => {
+  const running = p => p.was && (!p.ends_at || p.ends_at * 1000 > Date.now());
+  for (const kind of ['days', 'until']) {
+    const p = plans.find(x => x[kind]);
+    const box = document.querySelector(`[data-price="${kind}"]`);
+    if (p && box) box.innerHTML = running(p) ? `<s style="opacity:.55;font-size:.8em">${p.was}</s> ${lei(p.price)}` : lei(p.was ?? p.price);
+  }
+  const main = plans.find(p => p.until && running(p)) ?? plans.find(running);
+  if (!main) return;
+  const ends = main.ends_at ? ` · până ${when(main.ends_at)}` : '';
+  const label = main.intro_label || 'Ofertă';
+  const deal = document.querySelector('[data-deal]');
+  deal.innerHTML = `<span class="off">−${main.was - main.price} lei</span><span class="now">${lei(main.price)} <s>${lei(main.was)}</s></span><small>${label}${ends}</small>`;
+  deal.hidden = false;
+  document.querySelector('[data-offer-title]').textContent = `${label}: −${main.was - main.price} lei!`;
+  const hot = document.querySelector('[data-offer-hot]');
+  hot.textContent = `${lei(main.price)} în loc de ${main.was}${ends}`;
+  hot.hidden = false;
+  document.querySelector('[data-offer-text]').textContent = `🎓 Acum, accesul ${main.until ? 'până la examen' : `pe ${main.days} de zile`} costă ${lei(main.price)}. Fă-ți cont gratuit și alege pachetul din Premium.`;
+}).catch(() => {});
+document.querySelectorAll('a[href^="https://app.brainmed.ro/login"]').forEach(a => {
+  if (visitSource) a.href += (a.href.includes('?') ? '&' : '?') + 'src=' + encodeURIComponent(visitSource.slice(0, 200));  // the app keeps it for the new account
+  a.href += (a.href.includes('?') ? '&' : '?') + 'domeniu=stomatologie';  // and the field chosen here
+  a.addEventListener('click', () => count('app'));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>BrainMed – pregătire pentru rezidențiat</title>
+  <meta name="description" content="Peste 18.000 de grile cu explicații și trucuri de memorat, cărțile din bibliografie schițate, flashcarduri, plan zilnic și asistent de studiu pentru examenul de rezidențiat." />
+  <meta property="og:title" content="BrainMed – pregătire pentru rezidențiat" />
+  <meta property="og:description" content="Grile cu explicații, flashcarduri și un plan zilnic pe măsura energiei tale." />
+  <meta property="og:image" content="https://brainmed.ro/assets/brainy.webp" />
+  <meta name="theme-color" content="#2f6db5" />
+  <link rel="icon" href="/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafaf5; --surface: #fff; --surface-2: #eef4f9; --ink: #243b53; --muted: #5e7186; --line: #e2e8ee;
+      --primary: #2f6db5; --primary-ink: #fff; --primary-soft: #d6eaf8; --accent: #2e9c7a; --accent-soft: #ddf3ea;
+      --sun: #ffe69a; --sun-soft: #fff6d6;
+      --hero: linear-gradient(120deg, #7d6bb8, #b8648e);
+      --radius: 18px; --shadow: 0 1px 2px rgb(36 59 83 / .06), 0 4px 16px rgb(36 59 83 / .05);
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif; --display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #29273a; --surface: #333148; --surface-2: #3d3a55; --ink: #f6f2fb; --muted: #c6bfd8; --line: #48445f;
+        --primary: #a7d8f0; --primary-ink: #29273a; --primary-soft: #36465c; --accent: #8fdcc8; --accent-soft: #2a4542;
+        --sun-soft: #443d2c; --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body { margin: 0; background: var(--hero); color: #fff; font: 16px/1.6 var(--font); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    a { color: inherit; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .brand { font: 800 1.3rem var(--display); text-decoration: none; }
+    .btn { display: inline-block; padding: .6em 1.2em; border-radius: 999px; font-weight: 700; text-decoration: none; background: rgb(255 255 255 / .18); }
+    main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 8px 16px 40px; }
+    .stage { width: 100%; max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 380px) minmax(0, 1fr); align-items: center; gap: 12px; min-width: 0; }
+    .stage > * { min-width: 0; }
+    .slogan { grid-column: 1 / -1; justify-self: center; background: #ffe69a; color: #243b53; font: 800 clamp(1.4rem, 4.5vw, 2.4rem)/1.15 'Bricolage Grotesque', sans-serif;
+              padding: .45em .9em; border-radius: 22px; text-align: center; position: relative; margin-bottom: 4px; }
+    .slogan:after { content: ""; position: absolute; left: 50%; bottom: -14px; margin-left: -12px; border: 14px solid transparent; border-bottom: 0; border-top-color: #ffe69a; }
+    .brainy { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .22)); }
+    .brainy g { transform-box: view-box; }
+    .bp-jump { transform-origin: 100px 220px; animation: bp-breathe 3.2s ease-in-out infinite; }
+    .bp-lids rect { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: bp-blink 5s infinite; }
+    .arm-l { transform-origin: 46px 132px; animation: arm-l 2.4s ease-in-out infinite; }
+    .arm-r { transform-origin: 156px 132px; animation: arm-r 2.4s ease-in-out infinite; }
+    @keyframes bp-breathe { 50% { transform: translateY(-3px) scaleY(1.01); } }
+    @keyframes bp-blink { 0%, 94%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+    @keyframes arm-l { 50% { transform: rotate(-6deg); } }
+    @keyframes arm-r { 50% { transform: rotate(6deg); } }
+    .field { display: grid; gap: 6px; text-decoration: none; color: #243b53; background: #fff; border-radius: 24px; padding: 22px 20px; text-align: center;
+             box-shadow: 0 10px 0 rgb(0 0 0 / .12); transition: transform .2s; border: 3px solid transparent; }
+    .field:hover, .field:focus-visible { transform: translateY(-4px) scale(1.02); border-color: #ffe69a; outline: none; }
+    .field .ico { font-size: 3rem; line-height: 1; }
+    .field b { font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.1 'Bricolage Grotesque', sans-serif; }
+    .field span { color: #5e7186; font-size: .95rem; }
+    .field i { font-style: normal; font-weight: 800; color: #2f6db5; }
+    .hint { grid-column: 1 / -1; text-align: center; opacity: .9; margin: 10px 0 0; }
+    .curtain { position: fixed; top: 0; bottom: 0; width: 50.5%; z-index: 50; background: #fafaf5; transition: transform .45s cubic-bezier(.7, 0, .3, 1); }
+    .curtain.l { left: 0; transform: translateX(-101%); } .curtain.r { right: 0; transform: translateX(101%); }
+    .closed .curtain { transform: none; }
+    @media (prefers-color-scheme: dark) { .curtain { background: #29273a; } }
+    @media (max-width: 700px) {
+      .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .field b { font-size: 1.15rem; } .field span { font-size: .82rem; } .field .ico { font-size: 2.4rem; }
+      .brainy-wrap { grid-column: 1 / -1; grid-row: 2; max-width: 280px; justify-self: center; }
+      .field { grid-row: 3; padding: 16px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .brainy *, .curtain { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <header><a class="brand" href="/proba/">BrainMed</a><a class="btn" href="https://app.brainmed.ro/login">Intră în cont</a></header>
+  <main>
+    <div class="stage">
+      <div class="slogan">Trucuri de memorat pentru rezidențiat</div>
+      <a class="field" href="/proba/medicina/" data-field>
+        <span class="ico">🩺</span><b>Medicină generală</b>
+        <span>Kumar &amp; Clark, Lawrence, Sinopsis · 18.000+ grile</span><i>Alege →</i>
+      </a>
+      <div class="brainy-wrap">
+        <svg class="brainy" viewBox="-20 0 240 232" role="img" aria-label="Brainy, cu brațele ridicate spre cele două variante">
+          <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".12" />
+          <g class="bp-jump">
+              <g fill="#e9938f"><rect x="80" y="168" width="11" height="38" rx="5" /><rect x="109" y="168" width="11" height="38" rx="5" /></g>
+              <g fill="#1d1d24"><ellipse cx="80" cy="211" rx="17" ry="9" /><ellipse cx="122" cy="211" rx="17" ry="9" /></g>
+              <path d="M100 52c22-6 46 2 58 18 14 4 22 18 20 34 8 12 6 30-6 40-2 16-16 28-34 28-10 10-30 12-44 4-18 4-36-4-44-18-14-6-22-22-18-38-8-14-2-32 12-40 4-16 20-26 38-26 6-2 12-2 18-2z"
+                fill="#f6a5a1" stroke="#cf6f72" stroke-width="3" />
+              <g fill="none" stroke="#d97e80" stroke-width="3" stroke-linecap="round">
+                <path d="M48 96c8-6 18-4 22 4" /><path d="M150 92c-8-6-18-2-20 6" /><path d="M60 140c6 8 18 10 26 4" />
+                <path d="M120 150c8 4 20 0 24-8" /><path d="M96 66c6 6 4 14-2 18" /><path d="M140 120c6-2 12 2 14 8" /><path d="M42 120c4-4 10-4 14 0" />
+              </g>
+              <circle cx="78" cy="106" r="16" fill="#fff" /><circle cx="124" cy="106" r="16" fill="#fff" />
+              <g fill="#2b1d1a"><circle cx="80" cy="108" r="7" /><circle cx="122" cy="108" r="7" /></g>
+              <g fill="#fff"><circle cx="82" cy="105" r="2" /><circle cx="124" cy="105" r="2" /></g>
+              <g class="bp-lids" fill="#f6a5a1"><rect x="60" y="88" width="36" height="34" /><rect x="106" y="88" width="36" height="34" /></g>
+              <g fill="none" stroke="#1d1d24" stroke-width="5">
+                <rect x="56" y="88" width="42" height="36" rx="12" /><rect x="104" y="88" width="42" height="36" rx="12" /><path d="M98 102h6M56 100l-10-4M146 100l12-6" />
+              </g>
+              <g stroke="#5a3a30" stroke-width="4" stroke-linecap="round"><path d="M66 80c6-4 14-4 20 0" /><path d="M116 80c6-4 14-4 20 0" /></g>
+              <path d="M82 134c10 14 30 14 40 0z" fill="#8c2f39" /><path d="M88 136h28l-2 4H90z" fill="#fff" /><path d="M92 144c6 4 14 4 20 0-4-4-16-4-20 0z" fill="#e5737b" />
+              <path d="M100 18l64 22-64 22-64-22z" fill="#1d1d24" /><path d="M68 46v16c18 10 46 10 64 0V46l-32 11z" fill="#2b2b33" />
+              <path d="M160 40v30" stroke="#f2b632" stroke-width="3" /><path d="M155 70h10l3 22h-16z" fill="#f2b632" />
+              <g class="arm-l"><path d="M46 132H6V70" fill="none" stroke="#e9938f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="6" cy="64" r="10" fill="#f6a5a1" /></g>
+              <g class="arm-r"><path d="M156 132H196V70" fill="none" stroke="#e9938f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="196" cy="64" r="10" fill="#f6a5a1" /></g>
+            </g>
+        </svg>
+      </div>
+      <a class="field" href="/proba/dentara/" data-field>
+        <span class="ico">🦷</span><b>Medicină dentară</b>
+        <span>Manualul de stomatologie, vol. I și II · 4.700+ grile</span><i>Alege →</i>
+      </a>
+      <p class="hint">Alege-ți examenul și îți arătăm tot ce ai nevoie pentru el.</p>
+    </div>
+  </main>
+<script>
+fetch('https://app.brainmed.ro/api/site/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ event: 'view', source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '' }) }).catch(() => {});
+// The site splits: the curtains close on the choice and open again on the field's page
+document.querySelectorAll('[data-field]').forEach(a => a.addEventListener('click', e => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  e.preventDefault();
+  try { sessionStorage.setItem('bm-split', '1'); } catch {}
+  document.documentElement.classList.add('closed');
+  setTimeout(() => { location.href = a.href + location.search; }, 480);
+}));
+</script>
+</body>
+</html>
