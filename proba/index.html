@@ -47,12 +47,10 @@
     .brainy g { transform-box: view-box; }
     .bp-jump { transform-origin: 100px 220px; animation: bp-breathe 3.2s ease-in-out infinite; }
     .bp-lids rect { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: bp-blink 5s infinite; }
-    .arm-l { transform-origin: 46px 132px; animation: arm-l 2.4s ease-in-out infinite; }
-    .arm-r { transform-origin: 156px 132px; animation: arm-r 2.4s ease-in-out infinite; }
+    .bp-arm { transform-origin: 40px 135px; animation: bp-wave 1.6s ease-in-out infinite; }
     @keyframes bp-breathe { 50% { transform: translateY(-3px) scaleY(1.01); } }
     @keyframes bp-blink { 0%, 94%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
-    @keyframes arm-l { 50% { transform: rotate(-6deg); } }
-    @keyframes arm-r { 50% { transform: rotate(6deg); } }
+    @keyframes bp-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } }
     .field { display: grid; gap: 6px; text-decoration: none; color: #243b53; background: #fff; border-radius: 24px; padding: 22px 20px; text-align: center;
              box-shadow: 0 10px 0 rgb(0 0 0 / .12); transition: transform .2s; border: 3px solid transparent; }
     .field:hover, .field:focus-visible { transform: translateY(-4px) scale(1.02); border-color: #ffe69a; outline: none; }
@@ -85,7 +83,7 @@
         <span>Kumar &amp; Clark, Lawrence, Sinopsis · 18.000+ grile</span><i>Alege →</i>
       </a>
       <div class="brainy-wrap">
-        <svg class="brainy" viewBox="-20 0 240 232" role="img" aria-label="Brainy, cu brațele ridicate spre cele două variante">
+        <svg class="brainy" viewBox="-20 0 240 232" role="img" aria-label="Brainy, mascota BrainMed">
           <ellipse cx="100" cy="222" rx="56" ry="6" fill="#000" opacity=".12" />
           <g class="bp-jump">
               <g fill="#e9938f"><rect x="80" y="168" width="11" height="38" rx="5" /><rect x="109" y="168" width="11" height="38" rx="5" /></g>
@@ -107,10 +105,15 @@
               <path d="M82 134c10 14 30 14 40 0z" fill="#8c2f39" /><path d="M88 136h28l-2 4H90z" fill="#fff" /><path d="M92 144c6 4 14 4 20 0-4-4-16-4-20 0z" fill="#e5737b" />
               <path d="M100 18l64 22-64 22-64-22z" fill="#1d1d24" /><path d="M68 46v16c18 10 46 10 64 0V46l-32 11z" fill="#2b2b33" />
               <path d="M160 40v30" stroke="#f2b632" stroke-width="3" /><path d="M155 70h10l3 22h-16z" fill="#f2b632" />
-              <g class="arm-l"><path d="M46 132H6V70" fill="none" stroke="#e9938f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="6" cy="64" r="10" fill="#f6a5a1" /></g>
-              <g class="arm-r"><path d="M156 132H196V70" fill="none" stroke="#e9938f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="196" cy="64" r="10" fill="#f6a5a1" /></g>
+              <path d="M160 140c8 4 12 12 8 20" fill="none" stroke="#e9938f" stroke-width="10" stroke-linecap="round" />
+              <rect x="140" y="132" width="34" height="44" rx="3" fill="#2b2f45" transform="rotate(-8 157 154)" />
+              <rect x="143" y="135" width="5" height="38" fill="#f4ead4" transform="rotate(-8 157 154)" />
+              <circle cx="160" cy="160" r="8" fill="#f6a5a1" />
+              <g class="bp-arm">
+                <path d="M44 140c-10-4-16-12-14-22" fill="none" stroke="#e9938f" stroke-width="10" stroke-linecap="round" />
+                <path d="M30 120L10 50" stroke="#8a5a32" stroke-width="6" stroke-linecap="round" />
+                <circle cx="30" cy="118" r="9" fill="#f6a5a1" />
+              </g>
             </g>
         </svg>
       </div>
