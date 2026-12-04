@@ -51,6 +51,11 @@
     @keyframes bp-breathe { 50% { transform: translateY(-3px) scaleY(1.01); } }
     @keyframes bp-blink { 0%, 94%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
     @keyframes bp-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } }
+    .wordmark { grid-column: 1 / -1; justify-self: center; margin: 0; font: 800 clamp(2.8rem, 10vw, 5.6rem)/1 var(--display); letter-spacing: -.02em;
+                text-shadow: 0 6px 0 rgb(0 0 0 / .14); }
+    .wordmark span { color: var(--sun); }
+    .perks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 6px; padding: 0; list-style: none; }
+    .perks li { background: rgb(255 255 255 / .18); border-radius: 999px; padding: .3em .9em; font-weight: 700; font-size: .95rem; }
     .field { display: grid; gap: 6px; text-decoration: none; color: #243b53; background: #fff; border-radius: 24px; padding: 22px 20px; text-align: center;
              box-shadow: 0 10px 0 rgb(0 0 0 / .12); transition: transform .2s; border: 3px solid transparent; }
     .field:hover, .field:focus-visible { transform: translateY(-4px) scale(1.02); border-color: #ffe69a; outline: none; }
@@ -66,8 +71,9 @@
     @media (max-width: 700px) {
       .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .field b { font-size: 1.15rem; } .field span { font-size: .82rem; } .field .ico { font-size: 2.4rem; }
-      .brainy-wrap { grid-column: 1 / -1; grid-row: 2; max-width: 280px; justify-self: center; }
-      .field { grid-row: 3; padding: 16px 12px; }
+      .wordmark { grid-row: 1; } .slogan { grid-row: 2; } .perks { grid-row: 3; }
+      .brainy-wrap { grid-column: 1 / -1; grid-row: 4; max-width: 240px; justify-self: center; }
+      .field { grid-row: 5; padding: 16px 12px; }
     }
     @media (prefers-reduced-motion: reduce) { .brainy *, .curtain { animation: none !important; transition: none !important; } }
   </style>
@@ -77,7 +83,9 @@
   <header><a class="brand" href="/proba/">BrainMed</a><a class="btn" href="https://app.brainmed.ro/login">Intră în cont</a></header>
   <main>
     <div class="stage">
+      <h1 class="wordmark">Brain<span>Med</span></h1>
       <div class="slogan">Trucuri de memorat pentru rezidențiat</div>
+      <ul class="perks"><li>📝 Schițe</li><li>✅ Grile</li><li>📚 Examenele din anii anteriori</li><li>🎧 Lecții audio și video cu Brainy</li></ul>
       <a class="field" href="/proba/medicina/" data-field>
         <span class="ico">🩺</span><b>Medicină generală</b>
         <span>Kumar &amp; Clark, Lawrence, Sinopsis · 18.000+ grile</span><i>Alege →</i>
