@@ -63,6 +63,23 @@
     .field span { color: #5e7186; font-size: .95rem; }
     .field i { font-style: normal; font-weight: 800; color: #2f6db5; }
     .hint { grid-column: 1 / -1; text-align: center; opacity: .9; margin: 10px 0 0; }
+    .pay { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 760px; margin-top: 28px; background: #fff; color: #243b53; border-radius: 24px; padding: 22px 20px;
+           box-shadow: 0 10px 0 rgb(0 0 0 / .12); text-align: center; }
+    .pay h2 { font: 800 clamp(1.3rem, 3.5vw, 1.7rem)/1.15 var(--display); margin: 0 0 12px; }
+    .pay .for { display: inline-flex; padding: 3px; border: 1px solid #e2e8ee; border-radius: 999px; font-weight: 700; font-size: .92rem; margin-bottom: 14px; }
+    .pay .for button { font: inherit; border: 0; background: none; color: #5e7186; padding: .35em .95em; border-radius: 999px; cursor: pointer; }
+    .pay .for button[aria-pressed="true"] { background: #2f6db5; color: #fff; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .plan { display: grid; gap: 4px; align-content: start; border: 2px solid #e2e8ee; border-radius: 18px; padding: 14px 12px; }
+    .plan b { font: 800 1.15rem var(--display); }
+    .plan small { color: #5e7186; }
+    .plan .amount { font: 800 2rem/1.1 var(--display); color: #2f6db5; }
+    .plan .amount s { font-size: .55em; color: #5e7186; font-weight: 700; margin-right: 6px; }
+    .plan .buy { display: block; margin-top: 8px; background: #ffe69a; color: #243b53; border-radius: 999px; padding: .7em 1em; font-weight: 800; text-decoration: none; }
+    .plan .buy:hover { filter: brightness(.96); }
+    .pay .note { color: #5e7186; font-size: .85rem; margin: 12px 0 0; }
+    .pay .for button { white-space: nowrap; }
+    @media (max-width: 520px) { .plans { grid-template-columns: 1fr; } .pay { padding: 20px 14px; } .pay .for { font-size: .82rem; } .pay .for button { padding: .35em .6em; } }
     .curtain { position: fixed; top: 0; bottom: 0; width: 50.5%; z-index: 50; background: #fafaf5; transition: transform .45s cubic-bezier(.7, 0, .3, 1); }
     .curtain.l { left: 0; transform: translateX(-101%); } .curtain.r { right: 0; transform: translateX(101%); }
     .closed .curtain { transform: none; }
@@ -129,11 +146,36 @@
         <span>Manualul de stomatologie, vol. I și II · 4.700+ grile</span><i>Alege →</i>
       </a>
       <p class="hint">Alege-ți examenul și îți arătăm tot ce ai nevoie pentru el.</p>
+      <section class="pay" id="plata">
+        <h2>Ia BrainMed Premium</h2>
+        <div class="for" role="group" aria-label="Pentru ce examen"><button type="button" data-domain="medicina" aria-pressed="true">Medicină generală</button><button type="button" data-domain="stomatologie" aria-pressed="false">Medicină dentară</button></div>
+        <div class="plans">
+          <div class="plan"><b>Abonament lunar</b><small>30 de zile de acces complet</small><span class="amount" data-price="luna">99 lei</span><a class="buy" data-plan="luna" href="https://app.brainmed.ro/premium?plan=luna">Plătește lunar</a></div>
+          <div class="plan"><b>Abonament anual</b><small>acces complet până la examenul din 2027</small><span class="amount" data-price="examen-2027">600 lei</span><a class="buy" data-plan="examen-2027" href="https://app.brainmed.ro/premium?plan=examen-2027">Plătește anual</a></div>
+        </div>
+        <p class="note">Plată unică cu cardul prin NETOPIA, fără reînnoire automată. Îți faci contul în câteva secunde, apoi plătești.</p>
+      </section>
     </div>
   </main>
 <script>
 fetch('https://app.brainmed.ro/api/site/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ event: 'view', source: new URLSearchParams(location.search).get('utm_source') || document.referrer || '' }) }).catch(() => {});
+// Pay buttons: the plan, and the field the new account starts in
+let domain = 'medicina';
+const payLinks = () => document.querySelectorAll('[data-plan]').forEach(a => {
+  a.href = `https://app.brainmed.ro/premium?plan=${a.dataset.plan}&domeniu=${domain}${location.search.replace('?', '&')}`;
+});
+document.querySelectorAll('[data-domain]').forEach(b => b.addEventListener('click', () => {
+  domain = b.dataset.domain;
+  document.querySelectorAll('[data-domain]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  payLinks();
+}));
+payLinks();
+const lei = n => `${String(n).replace('.', ',')} lei`;
+fetch('https://app.brainmed.ro/api/billing/prices').then(r => r.json()).then(plans => plans.forEach(p => {
+  const box = document.querySelector(`[data-price="${p.id}"]`);
+  if (box) box.innerHTML = p.was ? `<s>${p.was}</s>${lei(p.price)}` : lei(p.price);
+})).catch(() => {});
 // The site splits: the curtains close on the choice and open again on the field's page
 document.querySelectorAll('[data-field]').forEach(a => a.addEventListener('click', e => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
